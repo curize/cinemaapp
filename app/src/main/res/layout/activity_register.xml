@@ -1,0 +1,228 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/cinema_black"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingHorizontal="32dp"
+        android:paddingVertical="24dp">
+
+        <!-- Топбар -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginBottom="32dp">
+
+            <ImageButton
+                android:id="@+id/btnBack"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:background="@color/cinema_surface"
+                android:src="@android:drawable/ic_media_previous"
+                android:contentDescription="Назад"
+                app:cornerRadius="20dp" />
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Регистрация"
+                android:textSize="22sp"
+                android:textColor="@color/cinema_white"
+                android:fontFamily="sans-serif-medium"
+                android:gravity="center" />
+
+            <View android:layout_width="40dp" android:layout_height="40dp" />
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Имя и фамилия"
+            android:textColor="@color/cinema_grey"
+            android:textSize="13sp"
+            android:layout_marginBottom="8dp" />
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Введите ФИО"
+            app:boxBackgroundColor="@color/cinema_surface"
+            app:boxStrokeColor="@color/cinema_divider"
+            app:hintTextColor="@color/cinema_grey"
+            app:boxCornerRadiusTopStart="12dp"
+            app:boxCornerRadiusTopEnd="12dp"
+            app:boxCornerRadiusBottomStart="12dp"
+            app:boxCornerRadiusBottomEnd="12dp"
+            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etFullName"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="textPersonName|textCapWords"
+                android:textColor="@color/cinema_white" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Email"
+            android:textColor="@color/cinema_grey"
+            android:textSize="13sp"
+            android:layout_marginTop="20dp"
+            android:layout_marginBottom="8dp" />
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="example@mail.ru"
+            app:boxBackgroundColor="@color/cinema_surface"
+            app:boxStrokeColor="@color/cinema_divider"
+            app:hintTextColor="@color/cinema_grey"
+            app:boxCornerRadiusTopStart="12dp"
+            app:boxCornerRadiusTopEnd="12dp"
+            app:boxCornerRadiusBottomStart="12dp"
+            app:boxCornerRadiusBottomEnd="12dp"
+            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etEmailReg"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="textEmailAddress"
+                android:textColor="@color/cinema_white" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Телефон"
+            android:textColor="@color/cinema_grey"
+            android:textSize="13sp"
+            android:layout_marginTop="20dp"
+            android:layout_marginBottom="8dp" />
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="+7 (___) ___-__-__"
+            app:boxBackgroundColor="@color/cinema_surface"
+            app:boxStrokeColor="@color/cinema_divider"
+            app:hintTextColor="@color/cinema_grey"
+            app:boxCornerRadiusTopStart="12dp"
+            app:boxCornerRadiusTopEnd="12dp"
+            app:boxCornerRadiusBottomStart="12dp"
+            app:boxCornerRadiusBottomEnd="12dp"
+            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etPhone"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="phone"
+                android:textColor="@color/cinema_white" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- Карточка скидок -->
+        <androidx.cardview.widget.CardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            app:cardBackgroundColor="@color/cinema_surface"
+            app:cardCornerRadius="12dp"
+            app:cardElevation="0dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Льготная категория"
+                    android:textColor="@color/cinema_white"
+                    android:textSize="15sp"
+                    android:fontFamily="sans-serif-medium"
+                    android:layout_marginBottom="12dp" />
+
+                <RadioGroup
+                    android:id="@+id/rgDiscount"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <RadioButton
+                        android:id="@+id/rbNoDiscount"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Без льготы"
+                        android:textColor="@color/cinema_grey_light"
+                        android:buttonTint="@color/cinema_red"
+                        android:checked="true"
+                        android:paddingVertical="6dp" />
+
+                    <RadioButton
+                        android:id="@+id/rbStudent"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Студент — скидка 20%"
+                        android:textColor="@color/cinema_grey_light"
+                        android:buttonTint="@color/cinema_red"
+                        android:paddingVertical="6dp" />
+
+                    <RadioButton
+                        android:id="@+id/rbPensioner"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Пенсионер — скидка 30%"
+                        android:textColor="@color/cinema_grey_light"
+                        android:buttonTint="@color/cinema_red"
+                        android:paddingVertical="6dp" />
+
+                    <RadioButton
+                        android:id="@+id/rbChild"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Детский (до 12 лет) — скидка 50%"
+                        android:textColor="@color/cinema_grey_light"
+                        android:buttonTint="@color/cinema_red"
+                        android:paddingVertical="6dp" />
+                </RadioGroup>
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnRegister"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:text="ЗАРЕГИСТРИРОВАТЬСЯ"
+            android:textSize="14sp"
+            android:letterSpacing="0.05"
+            android:layout_marginTop="32dp"
+            android:layout_marginBottom="16dp"
+            app:cornerRadius="12dp"
+            android:backgroundTint="@color/cinema_red" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Уже есть аккаунт? Войти"
+            android:textColor="@color/cinema_red"
+            android:textSize="14sp"
+            android:gravity="center"
+            android:layout_gravity="center"
+            android:paddingVertical="8dp"
+            android:id="@+id/tvLogin" />
+
+    </LinearLayout>
+</ScrollView>

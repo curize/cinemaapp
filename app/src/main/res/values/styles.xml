@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- ===== ЦВЕТА ===== -->
+    <color name="cinema_black">#0D0D0D</color>
+    <color name="cinema_dark">#1A1A1A</color>
+    <color name="cinema_surface">#242424</color>
+    <color name="cinema_card">#2E2E2E</color>
+    <color name="cinema_red">#E8192C</color>
+    <color name="cinema_red_dark">#B5121F</color>
+    <color name="cinema_red_light">#FF4D5E</color>
+    <color name="cinema_white">#FFFFFF</color>
+    <color name="cinema_grey">#9E9E9E</color>
+    <color name="cinema_grey_light">#BDBDBD</color>
+    <color name="cinema_divider">#333333</color>
+    <color name="cinema_green">#4CAF50</color>
+    <color name="cinema_amber">#FFC107</color>
+    <color name="seat_available">#2E7D32</color>
+    <color name="seat_taken">#424242</color>
+    <color name="seat_selected">#E8192C</color>
+    <color name="seat_vip">#7B1FA2</color>
+
+    <!-- ===== ТЕМА ===== -->
+    <style name="Theme.KinoMobile" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/cinema_red</item>
+        <item name="colorPrimaryVariant">@color/cinema_red_dark</item>
+        <item name="colorOnPrimary">@color/cinema_white</item>
+        <item name="colorSecondary">@color/cinema_red_light</item>
+        <item name="colorSurface">@color/cinema_surface</item>
+        <item name="colorOnSurface">@color/cinema_white</item>
+        <item name="android:colorBackground">@color/cinema_black</item>
+        <item name="android:windowBackground">@color/cinema_black</item>
+        <item name="android:statusBarColor">@color/cinema_black</item>
+        <item name="android:navigationBarColor">@color/cinema_dark</item>
+    </style>
+
+    <style name="Widget.KinoMobile.Button" parent="Widget.MaterialComponents.Button">
+        <item name="backgroundTint">@color/cinema_red</item>
+        <item name="android:textColor">@color/cinema_white</item>
+        <item name="cornerRadius">12dp</item>
+    </style>
+</resources>

@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/cinema_black">
+
+    <!-- Топбар -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingHorizontal="20dp"
+        android:paddingVertical="16dp"
+        android:background="@color/cinema_dark">
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Кассир"
+            android:textSize="18sp"
+            android:textColor="@color/cinema_white"
+            android:fontFamily="sans-serif-medium" />
+
+        <TextView
+            android:id="@+id/tvCashierName"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="14sp"
+            android:textColor="@color/cinema_grey" />
+    </LinearLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <!-- Поиск клиента -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Найти клиента"
+                android:textSize="16sp"
+                android:textColor="@color/cinema_grey"
+                android:layout_marginBottom="12dp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:hint="Email или телефон"
+                    android:layout_marginEnd="10dp"
+                    app:boxBackgroundColor="@color/cinema_surface"
+                    app:boxStrokeColor="@color/cinema_divider"
+                    app:hintTextColor="@color/cinema_grey"
+                    app:boxCornerRadiusTopStart="12dp"
+                    app:boxCornerRadiusTopEnd="12dp"
+                    app:boxCornerRadiusBottomStart="12dp"
+                    app:boxCornerRadiusBottomEnd="12dp"
+                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/etClientSearch"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/cinema_white" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnSearchClient"
+                    android:layout_width="wrap_content"
+                    android:layout_height="52dp"
+                    android:text="Найти"
+                    app:cornerRadius="12dp"
+                    android:backgroundTint="@color/cinema_red" />
+            </LinearLayout>
+
+            <!-- Карточка клиента (скрыта пока не найден) -->
+            <androidx.cardview.widget.CardView
+                android:id="@+id/cardClientInfo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:visibility="gone"
+                app:cardBackgroundColor="@color/cinema_surface"
+                app:cardCornerRadius="12dp"
+                app:cardElevation="0dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <TextView
+                        android:id="@+id/tvClientName"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textSize="17sp"
+                        android:textColor="@color/cinema_white"
+                        android:fontFamily="sans-serif-medium" />
+
+                    <TextView
+                        android:id="@+id/tvClientPhone"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textSize="14sp"
+                        android:textColor="@color/cinema_grey"
+                        android:layout_marginTop="4dp" />
+
+                    <TextView
+                        android:id="@+id/tvClientDiscount"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textSize="13sp"
+                        android:textColor="@color/cinema_green"
+                        android:layout_marginTop="8dp" />
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- Выбор сеанса -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Сеанс"
+                android:textSize="16sp"
+                android:textColor="@color/cinema_grey"
+                android:layout_marginTop="24dp"
+                android:layout_marginBottom="12dp" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvCashierSeances"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:nestedScrollingEnabled="false" />
+
+            <!-- Кнопки -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Действия"
+                android:textSize="16sp"
+                android:textColor="@color/cinema_grey"
+                android:layout_marginTop="24dp"
+                android:layout_marginBottom="12dp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnSellTicket"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:text="🎟  Продать билет"
+                android:layout_marginBottom="10dp"
+                app:cornerRadius="12dp"
+                android:backgroundTint="@color/cinema_red" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnReturnTicket"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:text="↩  Возврат билета"
+                android:layout_marginBottom="10dp"
+                app:cornerRadius="12dp"
+                android:backgroundTint="@color/cinema_surface"
+                android:textColor="@color/cinema_grey_light" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnLogoutCashier"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:text="Выйти"
+                android:layout_marginTop="16dp"
+                app:cornerRadius="12dp"
+                app:strokeColor="@color/cinema_divider"
+                android:backgroundTint="@android:color/transparent"
+                android:textColor="@color/cinema_grey"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton" />
+
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>
